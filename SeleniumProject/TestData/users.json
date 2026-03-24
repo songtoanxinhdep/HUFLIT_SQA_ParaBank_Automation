@@ -1,0 +1,203 @@
+{
+  "GUIData": {
+    "HomepageURL": "https://parabank.parasoft.com/parabank/"
+  },
+  "RegisterData": {
+    "ValidUser": {
+      "FirstName": "John",
+      "LastName": "Doe",
+      "Address": "123 Main St",
+      "City": "NY",
+      "State": "NY",
+      "ZipCode": "10001",
+      "Phone": "123456789",
+      "SSN": "123-45",
+      "Username": "john_01",
+      "Password": "pass123",
+      "Confirm": "pass123"
+    },
+    "InvalidCases": [
+      {
+        "TC": "TC_02_EmptyFirstName",
+        "FirstName": "",
+        "LastName": "Doe",
+        "Address": "123 St",
+        "City": "NY",
+        "State": "NY",
+        "ZipCode": "10001",
+        "Phone": "123456789",
+        "SSN": "123-45",
+        "Username": "john_02",
+        "Password": "pass123",
+        "Confirm": "pass123"
+      },
+      {
+        "TC": "TC_03_EmptyUsername",
+        "FirstName": "John",
+        "LastName": "Doe",
+        "Address": "123 St",
+        "City": "NY",
+        "State": "NY",
+        "ZipCode": "10001",
+        "Phone": "123456789",
+        "SSN": "123-45",
+        "Username": "",
+        "Password": "pass123",
+        "Confirm": "pass123"
+      },
+      {
+        "TC": "TC_04_EmptyPassword",
+        "FirstName": "John",
+        "LastName": "Doe",
+        "Address": "123 St",
+        "City": "NY",
+        "State": "NY",
+        "ZipCode": "10001",
+        "Phone": "123456789",
+        "SSN": "123-45",
+        "Username": "john_03",
+        "Password": "",
+        "Confirm": ""
+      },
+      {
+        "TC": "TC_05_DuplicateUsername",
+        "FirstName": "John",
+        "LastName": "Doe",
+        "Address": "123 St",
+        "City": "NY",
+        "State": "NY",
+        "ZipCode": "10001",
+        "Phone": "123456789",
+        "SSN": "123-45",
+        "Username": "john_01",
+        "Password": "pass123",
+        "Confirm": "pass123"
+      },
+      {
+        "TC": "TC_06_MismatchPassword",
+        "FirstName": "John",
+        "LastName": "Doe",
+        "Address": "123 St",
+        "City": "NY",
+        "State": "NY",
+        "ZipCode": "10001",
+        "Phone": "123456789",
+        "SSN": "123-45",
+        "Username": "john_04",
+        "Password": "pass123",
+        "Confirm": "wrongpass"
+      }
+    ]
+  },
+  "LoginData": {
+    "Success": {
+      "Username": "john_01",
+      "Password": "pass123"
+    },
+    "Failures": [
+      {
+        "User": "john_01",
+        "Pass": "wrong123",
+        "Note": "TC_08_WrongPass"
+      },
+      {
+        "User": "invalid_user99",
+        "Pass": "pass123",
+        "Note": "TC_09_InvalidUser"
+      },
+      {
+        "User": "",
+        "Pass": "pass123",
+        "Note": "TC_10_EmptyUser"
+      },
+      {
+        "User": "john_01",
+        "Pass": "",
+        "Note": "TC_11_EmptyPass"
+      },
+      {
+        "User": "",
+        "Pass": "",
+        "Note": "TC_12_BothEmpty"
+      }
+    ]
+  },
+  "ForgotLogin": {
+    "Success": {
+      "FirstName": "John",
+      "LastName": "Doe",
+      "Address": "123 Main St",
+      "City": "NY",
+      "State": "NY",
+      "ZipCode": "10001",
+      "SSN": "123-45"
+    }
+  },
+  "AccountServices": {
+    "OpenAccount": {
+      "Savings": {
+        "Type": "1",
+        "Value": "1"
+      }
+    },
+    "TransferFunds": {
+      "TC_01_Success": { "Amount": "100" },
+      "TC_04_Alphabet": { "Amount": "abc" },
+      "TC_05_Special": { "Amount": "@#$%" },
+      "TC_06_SameAccount": { "Amount": "50" },
+      "TC_30_Zero": { "Amount": "0" }
+    },
+    "BillPayData": {
+      "TC_07_Success": {
+        "Name": "Electric Co",
+        "Address": "456 St",
+        "City": "HCM",
+        "State": "VN",
+        "ZipCode": "70000",
+        "Phone": "0987654321",
+        "Account": "13579",
+        "VerifyAccount": "13579",
+        "Amount": "50"
+      },
+      "TC_09_MissingName": {
+        "Name": "",
+        "Address": "456 St",
+        "City": "HCM",
+        "State": "VN",
+        "ZipCode": "70000",
+        "Phone": "0987654321",
+        "Account": "13579",
+        "VerifyAccount": "13579",
+        "Amount": "50"
+      },
+      "TC_10_MissingAmount": {
+        "Name": "Electric Co",
+        "Address": "456 St",
+        "City": "HCM",
+        "State": "VN",
+        "ZipCode": "70000",
+        "Phone": "0987654321",
+        "Account": "13579",
+        "VerifyAccount": "13579",
+        "Amount": ""
+      },
+      "TC_11_Mismatch": {
+        "Name": "Electric Co",
+        "Address": "456 St",
+        "City": "HCM",
+        "State": "VN",
+        "ZipCode": "70000",
+        "Phone": "0987654321",
+        "Account": "1234",
+        "VerifyAccount": "5678",
+        "Amount": "50"
+      }
+    },
+    "TransactionData": {
+      "TC_12_ValidID": "14321",
+      "TC_13_InvalidID": "9999999",
+      "TC_14_ByDate": "03-24-2026",
+      "TC_16_ByAmount": "100"
+    }
+  }
+}
