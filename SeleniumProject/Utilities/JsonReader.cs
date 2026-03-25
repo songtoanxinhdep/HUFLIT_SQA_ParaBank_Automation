@@ -15,7 +15,7 @@ namespace SeleniumProject.Utilities
             if (!File.Exists(filePath))
             {
                 throw new FileNotFoundException($"Lỗi: Không tìm thấy file dữ liệu tại {filePath}. " +
-                    "Toàn nhớ chuột phải vào file chọn Properties -> Copy to Output Directory -> Copy always nhé!");
+                    "Toàn nhớ chuột phải vào file chọn Properties -> Copy to Output Directory -> Copy always");
             }
 
             var json = File.ReadAllText(filePath);

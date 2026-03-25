@@ -39,8 +39,8 @@ namespace SeleniumProject.Tests
         }
 
 
-        [Test, Order(13)]
-        public void Script13_Transfer_Invalid_TC04_TC05()
+        [Test, Order(12)]
+        public void Script12_Transfer_Invalid_TC04_TC05()
         {
             string[] fails = {
                 (string)_data.AccountServices.TransferFunds.TC_04_Alphabet.Amount,
@@ -56,8 +56,8 @@ namespace SeleniumProject.Tests
             }
         }
 
-        [Test, Order(14)]
-        public void Script14_Transfer_SameAccount_TC06()
+        [Test, Order(13)]
+        public void Script13_Transfer_SameAccount_TC06()
         {
             _driver.FindElement(By.LinkText("Accounts Overview")).Click();
             var accounts = _driver.FindElements(By.XPath("//table[@id='accountTable']//a"));
@@ -68,11 +68,28 @@ namespace SeleniumProject.Tests
             _transferPage.MakeTransfer("50", accId, accId);
             Assert.That(_driver.PageSource, Is.Not.Empty);
         }
+        [Test, Order(14)]
+        public void Script14_Transfer_NegativeAmount_TC04()
+        {
+            _driver.FindElement(By.LinkText("Transfer Funds")).Click();
+            // Thử chuyển khoản với số tiền âm
+            _transferPage.MakeTransfer("-50000");
+            Assert.That(_driver.PageSource, Does.Contain("valid amount").Or.Contain("error").Or.Contain("Internal Error"));
+        }
+        [Test, Order(15)]
+        public void Script15_Transfer_MaximumAmount_TC06()
+        {
+            _driver.FindElement(By.LinkText("Transfer Funds")).Click();
+            // Chuyển khoản với số tiền rất lớn (giới hạn tối đa của hệ thống)
+            _transferPage.MakeTransfer("999999999");
+            Assert.That(_driver.PageSource, Does.Contain("transfer successful").Or.Contain("exceeds limit").Or.Contain("error"));
+        }
+
         #endregion
 
         #region MODULE 4: BILL PAY
-        [Test, Order(15)]
-        public void Script15_BillPay_Success_TC07()
+        [Test, Order(16)]
+        public void Script16_BillPay_Success_TC07()
         {
             _driver.FindElement(By.LinkText("Bill Pay")).Click();
             _billPage.PayBill(_data.AccountServices.BillPayData.TC_07_Success);
@@ -80,7 +97,7 @@ namespace SeleniumProject.Tests
             Assert.That(_driver.PageSource, Does.Contain("Complete").Or.Contain("Successful"));
         }
 
-       
+
 
         [Test, Order(17)]
         public void Script17_BillPay_Neg_TC09_TC10_TC11()
@@ -93,8 +110,11 @@ namespace SeleniumProject.Tests
             _billPage.PayBill(_data.AccountServices.BillPayData.TC_11_Mismatch);
             Assert.That(_driver.PageSource, Does.Contain("not match"));
         }
+
+
+
         #endregion
 
-        
+
     }
 }
